@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" href="Images/DollarSign.png">
+        <script src="main.js" defer></script>
+        <title>Supply & Demand</title>
+    </head>
+
+    <h1 id="Title">Supply & Demand Grapher</h1>
+    <!-- -------------------------------------------------Graph -->
+    <div>
+
+    <p id="PriceGraphLabel">Price</p>
+
+    <p id="QuantityGraphLabel">Quantity</p>
+
+    <p id="EP display">EP</p>
+
+    <p id="EQ display">EQ</p>
+
+    <p id="EP2 display">EP2</p>
+    
+    <p id="EQ2 display">EQ2</p>
+
+    <div id="Square"></div>
+
+    <svg width="500" height="500">
+
+        <line id="EPLine"
+        x1="0" y1="250" x2="250" y2="250"
+        stroke="white" stroke-width="1"/>
+        <line id="EQLine"
+        x1="250" y1="500" x2="250" y2="250"
+        stroke="white" stroke-width="1"/>
+
+        <line id="EP2Line"
+        x1="0" y1="0" x2="0" y2="0"
+        stroke="cyan" stroke-width="1"/>
+        <line id="EQ2Line"
+        x1="0" y1="0" x2="0" y2="0"
+        stroke="cyan" stroke-width="1"/>
+
+        <line id="NewSupplyCurve"
+        x1="0" y1="0" x2="0" y2="0"
+        stroke="cyan" stroke-width="4"/>
+
+        <!-- the Y values are negative ten cause since the line is so thick u can kinda see it if its zero -->
+        <line id="PriceCeilingLine"
+        x1="0" y1="-10" x2="500" y2="-10" 
+        stroke="yellow" stroke-width="4"/>
+        <line id="PriceFloorLine"
+        x1="0" y1="-10" x2="500" y2="-10"
+        stroke="yellow" stroke-width="4"/>
+
+        <polygon id="DeadWeightLossZone"
+        points="0,0 0,0 0,0"
+        fill="red" opacity="0.5"/>
+
+        <!-- Make sure these two lines are last cause they look better if they're always on top -->
+        <line id="SupplyCurve"
+        x1="0" y1="500" x2="500" y2="0"
+        stroke="blue" stroke-width="4"/>
+      
+        <line id="DemandCurve"
+        x1="0" y1="0" x2="500" y2="500"
+        stroke="red" stroke-width="4"/>
+
+    </svg>
+    
+    </div>
+    <!-- ------------------------------------------------------Move Graph Buttons -->
+    <button id="ZoomInButton" 
+    
+    >Zoom In</button>
+
+    <button id="ZoomOutButton"
+  
+    >Zoom Out</button>
+
+    <button id="MoveDownButton"
+   
+    >Move Down</button>
+
+    <button id="MoveUpButton"
+    
+    >Move Up</button>
+
+    <!-- -----------------------------------------------------Basic Inputs Box -->
+    <h1 id="BasicInputsTitle">Basic Inputs (Required)</h1>
+
+    <div id="BasicInputs">
+
+    <p id="EPInputLabel">
+        Equilibrium Price:
+    </p>
+    <input id="EP input" type="number" value="50">  
+    
+    <p id="EQInputLabel">
+        Equilibrium Quantity:
+    </p>
+    <input id="EQ input" type="number" value="50">  
+
+    <p id="SupplyElasticityLabel">
+        Supply Elasticity:
+    </p>
+    <input id="Supply Elasticity" type="text" value="1">  
+
+    <p id="DemandElasticityLabel">
+        Demand Elasticity:
+    </p>
+    <input id="Demand Elasticity" type="text" value="1"> 
+
+    <p id="ErrorLabel">
+        Make sure all boxes are filled and greater than 0.
+    </p>
+
+    <button id="SubmitBasicInputs"
+    onclick="
+        
+    ">Submit Data</button>
+    </div>
+
+    <!-- -------------------------------------------------------Modifiers -->
+    <h1 id="ModifiersTitle">Graph Modifiers</h1>
+
+    <select id="Modifiers">
+        <option value="None">None</option>
+        <option value="Tax"
+        onclick="
+        ">Tax</option>
+        <option value="Subsidy">Subsidy</option>
+        <option value="Price Ceiling">Price Ceiling</option>
+        <option value="Price Floor">Price Floor</option>
+    </select>
+
+    <!-- -------------------------Tax -->
+    <div id="TaxInputs">
+        <p id="TaxInputLabel">
+        Tax:
+        </p>
+        <input id="TaxInput" type="number">  
+    </div>
+    <!-- -------------------------Subsidy -->
+    <div id="SubsidyInputs">
+        <p id="SubsidyInputLabel">
+            Subsidy:
+        </p>
+        <input id="SubsidyInput" type="number">
+    </div>
+    <!-- -------------------------PriceCeiling -->
+    <div id="PriceCeilingInputs">
+        <p id="PriceCeilingInputLabel">
+            Price Ceiling:
+        </p>
+        <input id="PriceCeilingInput" type="number">
+        <p id="PriceCeilingWarning">
+            *Price ceiling must be less than equilibrium price to be binding
+        </p>
+    </div>
+    <!-- -------------------------PriceFloor -->
+    <div id="PriceFloorInputs">
+        <p id="PriceFloorInputLabel">
+            Price Floor:
+        </p>
+        <input id="PriceFloorInput" type="number">
+        <p id="PriceFloorWarning">
+            *Price floor must be greater than equilibrium price to be binding
+        </p>
+    </div>
+    <!--------------------------------------------------------Outputs  -->
+    <h1 id="OutputsTitle">Outputs</h1>
+
+    <div id="Outputs">
+
+        <p id="EPOutput">
+            Old Equilibrium Price:
+        </p>
+        <p id="EQOutput">
+            Equilibrium Quantity:
+        </p>
+        <p id="ConsumerSurplus">
+            Comsumer Surplus:
+        </p>
+        <p id="ProducerSurplus">
+            Producer Surplus:
+        </p>
+        <p id="TotalSurplus">
+            Total Surplus:
+        </p>
+        <p id="EP2Output">
+            Equilibrium Price:
+        </p>
+        <p id="EQ2Output">
+            New Equilibrium Quantity:
+        </p>
+        <p id="ConsumerSurplus2">
+            New Comsumer Surplus:
+        </p>
+        <p id="ProducerSurplus2">
+            New Producer Surplus:
+        </p>
+        <p id="TotalSurplus2">
+            New Total Surplus:
+        </p>
+        <p id="DeadWeightLoss">
+            Dead Weight Loss: $0
+        </p>
+        <p id="TaxRevenueOutput">
+            Tax Revenue:
+        </p>
+        <p id="SubsidyCostOutput">
+            Subsidy Cost:
+        </p>
+        <p id="ShortageOutput">
+            Good's Shortage:
+        </p>
+        <p id="SurplusOutput">
+            Good's Surplus:
+        </p>
+
+    </div>
+
+</html>

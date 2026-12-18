@@ -1,0 +1,310 @@
+body{
+    background-color: black;
+}
+
+#Title{
+    color: white;
+    position: relative;
+}
+#BasicInputsTitle{
+    color: white;
+    position: relative;
+    top: 80px;
+}
+#ModifiersTitle{
+    color: white;
+    position: relative;
+    top: 80px;
+    display: none;
+}
+#OutputsTitle{
+    color: white;
+    position: relative;
+    top: 80px;
+    display: none;
+}
+
+div{
+    width: 500px; 
+    height: 500px;
+    position: relative;
+    left: 100px;
+    outline: auto; 
+    outline-color: white; 
+}
+
+/* --------------------------------MOVE AROUND GRAPH BUTTONS */
+#ZoomInButton{
+    font-size: xx-large; background-color: black;
+    outline: auto; outline-color: white; color: white; 
+    font-family: Georgia, 'Times New Roman', Times, serif; font-weight: bold;
+    position: relative;
+    top: 80px;
+    display: none;
+}
+#ZoomOutButton{
+    font-size: xx-large; background-color: black;
+    outline: auto; outline-color: white; color: white; 
+    font-family: Georgia, 'Times New Roman', Times, serif; font-weight: bold;
+    position: relative;
+    top: 80px;
+    display: none;
+}
+#MoveDownButton{
+    font-size: xx-large; background-color: black;
+    outline: auto; outline-color: white; color: white; 
+    font-family: Georgia, 'Times New Roman', Times, serif; font-weight: bold;
+    position: relative;
+    top: 80px;
+    display: none;
+}
+#MoveUpButton{
+    font-size: xx-large; background-color: black;
+    outline: auto; outline-color: white; color: white; 
+    font-family: Georgia, 'Times New Roman', Times, serif; font-weight: bold;
+    position: relative;
+    top: 80px;
+    display: none;
+}
+
+/* --------------------------------GRAPH LABELS */
+#PriceGraphLabel{
+    position: absolute; 
+    left: -80px; top: 0;
+    font-size: xx-large;
+    color: white;
+}
+#QuantityGraphLabel{
+    position: absolute; 
+    right: 0; bottom: -80px;
+    font-size: xx-large;
+    color: white;
+}
+[id="EP display"]{
+    position: absolute; 
+    left: -60px; top: 220px;
+    font-size: x-large; 
+    color: white;
+}
+[id="EQ display"]{
+    position: absolute; 
+    right: 250px; bottom: -70px;
+    font-size: x-large; 
+    color: white;
+}
+[id="EP2 display"]{
+    position: absolute; 
+    left: -100px; top: 220px;
+    font-size: large; 
+    color: cyan;
+    display: none;
+}
+[id="EQ2 display"]{
+    position: absolute; 
+    right: 250px; bottom: -80px;
+    font-size: large; 
+    color: cyan;
+    display: none;
+}
+/* -------------------------------GRAPH LINES */
+/* Idk if these r rlly needed */
+#SupplyCurve{
+    position: absolute; 
+    top: 0; left: 0;
+}
+#DemandCurve{
+    position: absolute; 
+    top: 0; left: 0;
+}
+#Square{
+    height: 0; width: 0;
+    position: absolute;
+    bottom: 0; left: 0;
+    background-color: orange;
+    opacity: 0.5;
+    outline: 0;
+}
+/* --------------------------------INPUTS */
+#BasicInputs{
+    outline: auto; outline-color: white; 
+    width: 650px; height: 300px;
+    position: relative; top: 80px; left: 80px;
+}
+#EPInputLabel{
+    font-size: xx-large; color: white;
+    position: absolute; top: 0; left: 10px;
+}
+[id="EP input"]{
+    position: absolute; top: 80px; left: 20px;
+}
+#EQInputLabel{
+    font-size: xx-large; color: white;
+    position: absolute; top: 120px; left: 10px;
+}
+[id="EQ input"]{
+    position: absolute; top: 200px; left: 20px;
+}
+#SupplyElasticityLabel{
+    font-size: xx-large; color: white;
+    position: absolute; top: 0; left: 360px;
+}
+[id="Supply Elasticity"]{
+    position: absolute; top: 80px; left: 370px;
+}
+#DemandElasticityLabel{
+    font-size: xx-large; color: white;
+    position: absolute; top: 120px; left: 360px;
+}
+[id="Demand Elasticity"]{
+    position: absolute; top: 200px; left: 370px;
+}
+#ErrorLabel{
+    color: red;
+    position: absolute; bottom: 35px; left: 160px;
+    display: none;
+}
+#SubmitBasicInputs{
+    font-size: xx-large; color: white;
+    outline: auto; outline-color: white; color: black; 
+    font-family: Georgia, 'Times New Roman', Times, serif; font-weight: bold;
+    position: absolute; bottom: 0; left: 200px;
+}
+/* ---------------------------------------------MODIFIERS*/
+#Modifiers{
+    height: 40px; width: 150px;
+    position: relative;
+    top: 80px;
+    left: 80px;
+    display: none;
+}
+/* -----------TAX */
+#TaxInputs{
+    outline: auto; outline-color: white; 
+    width: 300px; height: 100px;
+    position: relative; top: 80px; left: 80px;
+    display: none;
+}
+#TaxInputLabel{
+    font-size: xx-large; color: white;
+    position: absolute; top: -20px; left: 10px;
+}
+#TaxInput{
+    position: absolute; top: 60px; left: 20px;
+}
+/* ----------SUBSIDY */
+#SubsidyInputs{
+    outline: auto; outline-color: white; 
+    width: 300px; height: 100px;
+    position: relative; top: 80px; left: 80px;
+    display: none;
+}
+#SubsidyInputLabel{
+    font-size: xx-large; color: white;
+    position: absolute; top: -20px; left: 10px;
+}
+#SubsidyInput{
+    position: absolute; top: 60px; left: 20px;
+}
+/* ----------PriceCeiling */
+#PriceCeilingInputs{
+    outline: auto; outline-color: white; 
+    width: 300px; height: 150px;
+    position: relative; top: 80px; left: 80px;
+    display: none;
+}
+#PriceCeilingInputLabel{
+    font-size: xx-large; color: white;
+    position: absolute; top: -20px; left: 10px;
+}
+#PriceCeilingInput{
+    position: absolute; top: 60px; left: 20px;
+}
+#PriceCeilingWarning{
+    font-size: large; color: white;
+    position: absolute; top: 80px; left: 10px;
+}
+/* ----------PriceFloor */
+#PriceFloorInputs{
+    outline: auto; outline-color: white; 
+    width: 300px; height: 150px;
+    position: relative; top: 80px; left: 80px;
+    display: none;
+}
+#PriceFloorInputLabel{
+    font-size: xx-large; color: white;
+    position: absolute; top: -20px; left: 10px;
+}
+#PriceFloorInput{
+    position: absolute; top: 60px; left: 20px;
+}
+#PriceFloorWarning{
+    font-size: large; color: white;
+    position: absolute; top: 80px; left: 10px;
+}
+/* --------------------------------------------------OUTPUTS */
+#Outputs{
+    outline: auto; outline-color: white; 
+    width: 800px; height: 550px;
+    position: relative; top: 100px; left: 80px;
+    display: none;
+}
+#EPOutput{
+    font-size: x-large; color: white;
+    position: absolute; top: 0px; left: 10px;
+}
+#EQOutput{
+    font-size: x-large; color: white;
+    position: absolute; top: 0px; left: 450px;
+}
+#ConsumerSurplus{
+    font-size: x-large; color: white;
+    position: absolute; top: 60px; left: 10px;
+}
+#ProducerSurplus{
+    font-size: x-large; color: white;
+    position: absolute; top: 60px; left: 450px;
+}
+#TotalSurplus{
+    font-size: x-large; color: white;
+    position: absolute; top: 120px; left: 10px;
+}
+#EP2Output{
+    font-size: x-large; color: cyan;
+    position: absolute; top: 180px; left: 10px;
+}
+#EQ2Output{
+    font-size: x-large; color: cyan;
+    position: absolute; top: 180px; left: 450px;
+}
+#ConsumerSurplus2{
+    font-size: x-large; color: cyan;
+    position: absolute; top: 240px; left: 10px;
+}
+#ProducerSurplus2{
+    font-size: x-large; color: cyan;
+    position: absolute; top: 240px; left: 450px;
+}
+#TotalSurplus2{
+    font-size: x-large; color: cyan;
+    position: absolute; top: 300px; left: 10px;
+}
+#DeadWeightLoss{
+    font-size: x-large; color: red;
+    position: absolute; top: 300px; left: 450px;
+}
+#TaxRevenueOutput{
+    font-size: x-large; color: orange;
+    position: absolute; top: 360px; left: 10px;
+}
+#SubsidyCostOutput{
+    font-size: x-large; color: blueviolet;
+    position: absolute; top: 420px; left: 10px;
+}
+#ShortageOutput{
+    font-size: x-large; color: yellow;
+    position: absolute; top: 480px; left: 10px;
+}
+#SurplusOutput{
+    font-size: x-large; color: yellow;
+    position: absolute; top: 480px; left: 450px;
+}
