@@ -48,15 +48,26 @@ var EQ2EndY;
 var EQ2StartX;
 var EQ2EndX;
 
+//Variables with real are used to keep track of the real numbers, unmodified from the graph yk
 var RealNewSupplyStartY;
 var RealNewSupplyEndY;
 var RealNewSupplyStartX;
 var RealNewSupplyEndX;
+
+var RealNewDemandStartY;
+var RealNewDemandEndY;
+var RealNewDemandStartX;
+var RealNewDemandEndX;
 //Used for when zooming in and moving the graph
 var NewSupplyStartY;
 var NewSupplyEndY;
 var NewSupplyStartX;
 var NewSupplyEndX;
+
+var NewDemandStartY;
+var NewDemandEndY;
+var NewDemandStartX;
+var NewDemandEndX;
 
 var PriceCeiling;
 var RealPriceCeiling;
@@ -75,6 +86,8 @@ var DWLY2;
 var DWLY3;
 
 var ModifierMode = 'None';
+var TaxMode = 'ProducerLevied'
+
 var Tax;
 var Subsidy;
 //-----------------------Outputs & more random variables
@@ -99,6 +112,7 @@ var EPDisplay = document.getElementById('EP display');
 var EQDisplay = document.getElementById('EQ display');
 var Modifiers = document.getElementById('Modifiers');
 var NewSupplyCurve = document.getElementById('NewSupplyCurve');
+var NewDemandCurve = document.getElementById('NewDemandCurve');
 var EP2Line = document.getElementById('EP2Line');
 var EQ2Line = document.getElementById('EQ2Line');
 var EP2Display = document.getElementById('EP2 display');
@@ -127,6 +141,7 @@ var ShortageOutput = document.getElementById('ShortageOutput');
 var SurplusOutput = document.getElementById('SurplusOutput');
 var Square = document.getElementById('Square');
 var DWLZone = document.getElementById('DeadWeightLossZone');
+var TaxModes = document.getElementById('TaxMode');
 
 var zoom = 1;
 var move = 0;
@@ -219,11 +234,19 @@ function updateGraph() {
     NewSupplyEndY = 0;
     NewSupplyStartX = 0;
     NewSupplyEndX = 0;
+    NewDemandStartY = 0;
+    NewDemandEndY = 0;
+    NewDemandStartX = 0;
+    NewDemandEndX = 0;
 
     RealNewSupplyStartY = NewSupplyStartY;
     RealNewSupplyEndY = NewSupplyEndY;
     RealNewSupplyStartX = NewSupplyStartX;
     RealNewSupplyEndX = NewSupplyEndX;
+    RealNewDemandStartY = NewDemandStartY;
+    RealNewDemandEndY = NewDemandEndY;
+    RealNewDemandStartX = NewDemandStartX;
+    RealNewDemandEndX = NewDemandEndX;
 
     EP2StartY = 0;
     EP2EndY = 0;
@@ -271,16 +294,33 @@ function updateGraph() {
     if (ModifierMode == 'Tax') {
         Tax = Number(document.getElementById('TaxInput').value);
         console.log('Tax: $' + Tax);
+        console.log(TaxMode)
+        //----------------------New Line Positions
+        //if tax is producer levied, move supply curve
+        //if tax is consume levied, move demand curve boom
 
-        NewSupplyStartY = SupplyStartY + Tax;
-        NewSupplyEndY = SupplyEndY + Tax;
-        NewSupplyStartX = SupplyStartX;
-        NewSupplyEndX = SupplyEndX;
+        if (TaxMode == 'ProducerLevied') {
+            NewSupplyStartY = SupplyStartY + Tax;
+            NewSupplyEndY = SupplyEndY + Tax;
+            NewSupplyStartX = SupplyStartX;
+            NewSupplyEndX = SupplyEndX;
 
-        RealNewSupplyStartY = NewSupplyStartY;
-        RealNewSupplyEndY = NewSupplyEndY;
-        RealNewSupplyStartX = NewSupplyStartX;
-        RealNewSupplyEndX = NewSupplyEndX;
+            RealNewSupplyStartY = NewSupplyStartY;
+            RealNewSupplyEndY = NewSupplyEndY;
+            RealNewSupplyStartX = NewSupplyStartX;
+            RealNewSupplyEndX = NewSupplyEndX;
+        } else {
+            console.log('WORKIGN!!!')
+            NewDemandStartY = DemandStartY - Tax;
+            NewDemandEndY = DemandEndY - Tax;
+            NewDemandStartX = DemandStartX;
+            NewDemandEndX = DemandEndX;
+
+            RealNewDemandStartY = NewDemandStartY;
+            RealNewDemandEndY = NewDemandEndY;
+            RealNewDemandStartX = NewDemandStartX;
+            RealNewDemandEndX = NewDemandEndX;
+        }
 
         //--------------------------------Find New Equilibrium
         //M*X - M*EQ = N*X - N*EQ + T
@@ -346,7 +386,7 @@ function updateGraph() {
         DWLX3 = EQ;
         DWLY3 = EP;
         //----------------------------NEW TOTAL SURPLUS
-        TotalSurplus2 = (TotalSurplus) - DeadWeightLoss;
+        TotalSurplus2 = TotalSurplus - DeadWeightLoss;
 
         TotalSurplus2Output.innerHTML = 'New Total Surplus: $' + Math.round(TotalSurplus2 * 1000) / 1000;
         console.log('New Total Surplus: ' + TotalSurplus2);
@@ -354,6 +394,7 @@ function updateGraph() {
         Subsidy = Number(document.getElementById('SubsidyInput').value);
         console.log('Subsidy: $' + Subsidy);
 
+        //----------------------New Line Positions
         NewSupplyStartY = SupplyStartY - Subsidy;
         NewSupplyEndY = SupplyEndY - Subsidy;
         NewSupplyStartX = SupplyStartX;
@@ -450,7 +491,7 @@ function updateGraph() {
         DWLX3 = EQ2;
         DWLY3 = EP2 + Subsidy;
         //-----------------------------NEW TOTAL SURPLUS
-        TotalSurplus2 = ConsumerSurplus2 + ProducerSurplus2;
+        TotalSurplus2 = TotalSurplus - DeadWeightLoss;
 
         TotalSurplus2Output.innerHTML = 'New Total Surplus: $' + Math.round(TotalSurplus2 * 1000) / 1000;
         console.log('New Total Surplus: ' + TotalSurplus2);
@@ -603,10 +644,10 @@ function updateGraph() {
 
         TotalSurplus2Output.innerHTML = 'New Total Surplus: $' + Math.round(TotalSurplus2 * 1000) / 1000;
         console.log('New Total Surplus: ' + TotalSurplus2);
-        //----------------------------GOOD'S SHORTAGE
-        var QuantitySuppliedX = (RealPriceCeiling + (SupplySlope * EQ) - EP) / SupplySlope;
+        //----------------------------GOOD'S SURPLUS
+        var QuantitySuppliedX = (RealPriceFloor + (SupplySlope * EQ) - EP) / SupplySlope;
         Surplus = QuantitySuppliedX - QuantityDemandedX;
-        //Check if Price Ceiling is actually binding
+        //Check if Price Floor is actually binding
         if (RealPriceFloor <= EP) {
             Surplus = 0;
         }
@@ -640,11 +681,16 @@ function drawGraphLines(){
     EPDisplay.style.top = (470 - EPEndY) + 'px'; //Is 470 cause it aligns better
     EQDisplay.style.right = (500 - EQEndX) + 'px';
 
-    //--------------------New Supply Curve
+    //--------------------New Supply & Demand Curves
     NewSupplyCurve.setAttribute('y1', (500 - NewSupplyStartY));
     NewSupplyCurve.setAttribute('y2', (500 - NewSupplyEndY));
     NewSupplyCurve.setAttribute('x1', NewSupplyStartX);
     NewSupplyCurve.setAttribute('x2', NewSupplyEndX);
+
+    NewDemandCurve.setAttribute('y1', (500 - NewDemandStartY));
+    NewDemandCurve.setAttribute('y2', (500 - NewDemandEndY));
+    NewDemandCurve.setAttribute('x1', NewDemandStartX);
+    NewDemandCurve.setAttribute('x2', NewDemandEndX);
 
     //--------------------New Equilibrium Lines
     EP2Line.setAttribute('y1', (500 - EP2StartY));
@@ -708,6 +754,11 @@ function zoomFunction(ZoomType){
     NewSupplyStartX *= zoom;
     NewSupplyEndX *= zoom;
 
+    NewDemandStartY *= zoom;
+    NewDemandEndY *= zoom;
+    NewDemandStartX *= zoom;
+    NewDemandEndX *= zoom;
+
     EP2StartY *= zoom;
     EP2EndY *= zoom;
     EP2StartX *= zoom;
@@ -753,6 +804,9 @@ function moveFunction(MoveType){
 
     NewSupplyStartY += move;
     NewSupplyEndY += move;
+
+    NewDemandStartY += move;
+    NewDemandEndY += move;
 
     EP2StartY += move;
     EP2EndY += move;
@@ -831,6 +885,7 @@ MoveDownButton.addEventListener("click", () => {
     moveFunction('Move Down');
 })
 
+//Hide and Show Modifier menues
 Modifiers.addEventListener('change', (event) => {
 
     hideAllModifiers();
@@ -846,11 +901,15 @@ Modifiers.addEventListener('change', (event) => {
         document.getElementById('PriceFloorInputs').style.display = 'block'
     }
 })
-
 function hideAllModifiers() {
     document.getElementById('TaxInputs').style.display = 'none'
     document.getElementById('SubsidyInputs').style.display = 'none'
     document.getElementById('PriceCeilingInputs').style.display = 'none'
     document.getElementById('PriceFloorInputs').style.display = 'none'
 }
+//SelectTaxMode
+TaxModes.addEventListener('change', (event) => {
+    TaxMode = event.target.value;
+    console.log(TaxMode)
+})
 

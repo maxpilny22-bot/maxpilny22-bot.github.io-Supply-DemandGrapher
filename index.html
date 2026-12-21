@@ -44,6 +44,9 @@
         <line id="NewSupplyCurve"
         x1="0" y1="0" x2="0" y2="0"
         stroke="cyan" stroke-width="4"/>
+        <line id="NewDemandCurve"
+        x1="0" y1="0" x2="0" y2="0"
+        stroke="orange" stroke-width="4"/>
 
         <!-- the Y values are negative ten cause since the line is so thick u can kinda see it if its zero -->
         <line id="PriceCeilingLine"
@@ -126,9 +129,7 @@
 
     <select id="Modifiers">
         <option value="None">None</option>
-        <option value="Tax"
-        onclick="
-        ">Tax</option>
+        <option value="Tax">Tax</option>
         <option value="Subsidy">Subsidy</option>
         <option value="Price Ceiling">Price Ceiling</option>
         <option value="Price Floor">Price Floor</option>
@@ -140,6 +141,10 @@
         Tax:
         </p>
         <input id="TaxInput" type="number">  
+        <select id="TaxMode">
+            <option value="ProducerLevied">Producer Levied</option>
+            <option value="ConsumerLevied">Consumer Levied</option>
+        </select>
     </div>
     <!-- -------------------------Subsidy -->
     <div id="SubsidyInputs">
