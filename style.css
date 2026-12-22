@@ -5,66 +5,92 @@ body{
 #Title{
     color: white;
     position: relative;
+    text-align: center;
 }
 #BasicInputsTitle{
     color: white;
     position: relative;
-    top: 80px;
+    top: 130px;
+    text-align: center;
 }
 #ModifiersTitle{
     color: white;
     position: relative;
-    top: 80px;
+    top: 130px;
     display: none;
+    text-align: center;
 }
 #OutputsTitle{
     color: white;
     position: relative;
-    top: 80px;
+    top: 130px;
     display: none;
+    text-align: center;
 }
 
-div{
+#Graph{
     width: 500px; 
     height: 500px;
     position: relative;
-    left: 100px;
+    top: 50px;
     outline: auto; 
     outline-color: white; 
+    margin: auto;
 }
-
+/* GRAPH SCROLL WINDOW */
+#GraphScrollWindow{
+    width: 800px; 
+    height: 150px;
+    position: relative;
+    outline: auto; 
+    outline-color: white; 
+    margin: auto;
+}
 /* --------------------------------MOVE AROUND GRAPH BUTTONS */
+#Buttons{
+    width: 500px; 
+    height: 100px;
+    position: relative;
+    top: 130px;
+    margin: auto;
+}
 #ZoomInButton{
     font-size: xx-large; background-color: black;
     outline: auto; outline-color: white; color: white; 
     font-family: Georgia, 'Times New Roman', Times, serif; font-weight: bold;
     position: relative;
-    top: 80px;
     display: none;
+    right: 0;
+    padding-left: 30px;
+    padding-right: 30px;
 }
 #ZoomOutButton{
     font-size: xx-large; background-color: black;
     outline: auto; outline-color: white; color: white; 
     font-family: Georgia, 'Times New Roman', Times, serif; font-weight: bold;
     position: relative;
-    top: 80px;
     display: none;
-}
-#MoveDownButton{
-    font-size: xx-large; background-color: black;
-    outline: auto; outline-color: white; color: white; 
-    font-family: Georgia, 'Times New Roman', Times, serif; font-weight: bold;
-    position: relative;
-    top: 80px;
-    display: none;
+    right: 0;
+    padding-left: 35px;
+    padding-right: 35px;
 }
 #MoveUpButton{
     font-size: xx-large; background-color: black;
     outline: auto; outline-color: white; color: white; 
     font-family: Georgia, 'Times New Roman', Times, serif; font-weight: bold;
     position: relative;
-    top: 80px;
     display: none;
+    left: 90px;
+    padding-left: 30px;
+    padding-right: 30px;
+}
+#MoveDownButton{
+    font-size: xx-large; background-color: black;
+    outline: auto; outline-color: white; color: white; 
+    font-family: Georgia, 'Times New Roman', Times, serif; font-weight: bold;
+    position: relative;
+    display: none;
+    left: 90px;
 }
 
 /* --------------------------------GRAPH LABELS */
@@ -128,7 +154,8 @@ div{
 #BasicInputs{
     outline: auto; outline-color: white; 
     width: 650px; height: 300px;
-    position: relative; top: 80px; left: 80px;
+    position: relative; top: 130px;
+    margin: auto;
 }
 #EPInputLabel{
     font-size: xx-large; color: white;
@@ -170,19 +197,26 @@ div{
     position: absolute; bottom: 0; left: 200px;
 }
 /* ---------------------------------------------MODIFIERS*/
+#ModifiersSelectDiv{
+    width: 500px; 
+    height: 40px;
+    position: relative;
+    top: 130px;
+    margin: auto;
+}
 #Modifiers{
     height: 40px; width: 150px;
     position: relative;
-    top: 80px;
-    left: 80px;
     display: none;
+    left: 170px;
 }
 /* -----------TAX */
 #TaxInputs{
     outline: auto; outline-color: white; 
     width: 300px; height: 150px;
-    position: relative; top: 80px; left: 80px;
+    position: relative; top: 130px;
     display: none;
+    margin: auto;
 }
 #TaxInputLabel{
     font-size: xx-large; color: white;
@@ -201,8 +235,9 @@ div{
 #SubsidyInputs{
     outline: auto; outline-color: white; 
     width: 300px; height: 100px;
-    position: relative; top: 80px; left: 80px;
+    position: relative; top: 130px;
     display: none;
+    margin: auto;
 }
 #SubsidyInputLabel{
     font-size: xx-large; color: white;
@@ -215,8 +250,9 @@ div{
 #PriceCeilingInputs{
     outline: auto; outline-color: white; 
     width: 300px; height: 150px;
-    position: relative; top: 80px; left: 80px;
+    position: relative; top: 130px;
     display: none;
+    margin: auto;
 }
 #PriceCeilingInputLabel{
     font-size: xx-large; color: white;
@@ -233,8 +269,9 @@ div{
 #PriceFloorInputs{
     outline: auto; outline-color: white; 
     width: 300px; height: 150px;
-    position: relative; top: 80px; left: 80px;
+    position: relative; top: 130px;
     display: none;
+    margin: auto;
 }
 #PriceFloorInputLabel{
     font-size: xx-large; color: white;
@@ -251,8 +288,9 @@ div{
 #Outputs{
     outline: auto; outline-color: white; 
     width: 800px; height: 550px;
-    position: relative; top: 100px; left: 80px;
+    position: relative; top: 130px;
     display: none;
+    margin: auto;
 }
 #EPOutput{
     font-size: x-large; color: white;

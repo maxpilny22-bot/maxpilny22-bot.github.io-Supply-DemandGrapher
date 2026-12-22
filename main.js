@@ -104,6 +104,68 @@ var SubsidyCost;
 var Shortage;
 var Surplus;
 
+//----------------------Different graph stoarge variables (like arrays)
+/*   THIS IS THE CORE CONCEPT THIS IS HERE FOR ME TO REMEMBER 
+var GraphNumber = 1;
+var StoreEP = 2;
+var StoreEQ = 3;
+var Graph = [GraphNumber, StoreEP, StoreEQ]
+var GraphsArray = [Graph]
+
+//adding a new graph to the graphsarray
+GraphNumber = 2
+Graph = [GraphNumber, StoreEP, StoreEQ]
+GraphsArray.push(Graph);
+
+console.log(GraphsArray);
+//actually i think you can just skip the storeEP variables idk why i though u need them
+// ig they make it less confusing a little but i change my mind
+// The reason Graph is an array and not an object is because when you change a property
+of an object it will change for all existing versions of the object, unlike an array,
+which is what this thing relies on.
+Basically even though using an object would make the code so much more cleaner idk how to get
+it to work properly it keeps being mean
+*/
+
+/* THIS COMMENT IS VERY VERY IMPORTANT!!!!!!-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_
+    FIRST SLOT OF THE GRAPH ARRAY IS THE GRAPH NUMBER (0)
+    SECOND SLOT OF THE GRAPH ARRAY IS THE EP (1)
+    THIRD SLOT OF THE GRAPH ARRAY IS THE EQ (2)
+    FOURTH SLOT OF THE GRAPH ARRAY IS THE SUPPLY ELASTICITY (3)
+    FIFTH SLOT OF THE GRAPH ARRAY IS THE DEMAND ELASTICITY (4)
+    SIXTH SLOT OF THE GRAPH ARRAY IS THE MODIFIER MODE (5)
+    SEVENTH SLOT OF THE GRAPH ARRAY IS THE MODIFIER VALUE (like what number is input) (6)
+    OPTIONAL EIGTH SLOT IS FOR WHICH SIDE A TAX IS LEVIED (only used for tax)(7)
+    -_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
+*/
+
+var CurrentGraphNumber = 1;
+
+var GraphNumber = 1;
+var StoreEP = 50;
+var StoreEQ = 50;
+var StoreSupplyElasticity = 1;
+var StoreDemandElasticity = 1;
+var StoreModifierMode = 'none';
+var StoreModifierValue = 'none';
+var StoreTaxMode = 'none';
+
+var Graph = [
+    GraphNumber,
+    StoreEP, 
+    StoreEQ,
+    StoreSupplyElasticity,
+    StoreDemandElasticity,
+    StoreModifierMode,
+    StoreModifierValue,
+    StoreTaxMode
+]
+var GraphsArray = [Graph]
+console.log(GraphsArray);
+
+//adding a new graph to the graphsarray
+
+
 var DemandCurve = document.getElementById('DemandCurve');
 var SupplyCurve = document.getElementById('SupplyCurve');
 var EPLine = document.getElementById('EPLine');
@@ -655,6 +717,49 @@ function updateGraph() {
         SurplusOutput.innerHTML = "Good's Surplus: " + Math.round(Surplus * 1000) / 1000 + " Units";
         console.log("Good's Surplus: " + Surplus);
     }
+    //----------------push all variables into graph array to store it
+    GraphNumber = CurrentGraphNumber;
+    StoreEP = EP;
+    StoreEQ = EQ;
+    StoreSupplyElasticity = SupplyElasticity;
+    StoreDemandElasticity = DemandElasticity;
+    StoreModifierMode = ModifierMode;
+    if (ModifierMode == 'Tax') {
+        StoreModifierValue = Tax;
+        StoreTaxMode = TaxMode;
+    } else if (ModifierMode == 'Subsidy') {
+        StoreModifierValue = Subsidy;
+        StoreTaxMode = 'None';
+    } else if (ModifierMode == 'Price Ceiling') {
+        StoreModifierValue = RealPriceCeiling;
+        StoreTaxMode = 'None';
+    } else if (ModifierMode == 'Price Floor') {
+       StoreModifierValue = RealPriceFloor;
+       StoreTaxMode = 'None';
+    } else {
+        StoreModifierValue = 'None';
+        StoreTaxMode = 'None';
+    }
+    
+    Graph = [
+        GraphNumber,
+        StoreEP, 
+        StoreEQ,
+        StoreSupplyElasticity,
+        StoreDemandElasticity,
+        StoreModifierMode,
+        StoreModifierValue,
+        StoreTaxMode
+    ]
+    //Index through GraphArrays just like roblox yooo
+    for (var i = 0; i < GraphsArray.length; i++) {
+        if (GraphsArray[i][0] == CurrentGraphNumber) {
+            GraphsArray[i] = Graph;
+        }
+    }
+
+    console.log(GraphsArray);
+        
     drawGraphLines();
 }
 function drawGraphLines(){

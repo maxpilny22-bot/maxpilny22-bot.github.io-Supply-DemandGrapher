@@ -9,7 +9,11 @@
 
     <h1 id="Title">Supply & Demand Grapher</h1>
     <!-- -------------------------------------------------Graph -->
-    <div>
+<div id="GraphScrollWindow">
+
+</div>
+
+    <div id="Graph">
 
     <p id="PriceGraphLabel">Price</p>
 
@@ -73,21 +77,21 @@
     
     </div>
     <!-- ------------------------------------------------------Move Graph Buttons -->
+    <div id="Buttons">
+
     <button id="ZoomInButton" 
-    
-    >Zoom In</button>
+    >+</button>
 
     <button id="ZoomOutButton"
-  
-    >Zoom Out</button>
-
-    <button id="MoveDownButton"
-   
-    >Move Down</button>
+    >-</button>
 
     <button id="MoveUpButton"
-    
-    >Move Up</button>
+    >Up</button>
+
+    <button id="MoveDownButton"
+    >Down</button>
+
+    </div>
 
     <!-- -----------------------------------------------------Basic Inputs Box -->
     <h1 id="BasicInputsTitle">Basic Inputs (Required)</h1>
@@ -126,14 +130,17 @@
 
     <!-- -------------------------------------------------------Modifiers -->
     <h1 id="ModifiersTitle">Graph Modifiers</h1>
+    <div id="ModifiersSelectDiv">
 
-    <select id="Modifiers">
-        <option value="None">None</option>
-        <option value="Tax">Tax</option>
-        <option value="Subsidy">Subsidy</option>
-        <option value="Price Ceiling">Price Ceiling</option>
-        <option value="Price Floor">Price Floor</option>
-    </select>
+        <select id="Modifiers">
+            <option value="None">None</option>
+            <option value="Tax">Tax</option>
+            <option value="Subsidy">Subsidy</option>
+            <option value="Price Ceiling">Price Ceiling</option>
+            <option value="Price Floor">Price Floor</option>
+        </select>
+    </div>
+    
 
     <!-- -------------------------Tax -->
     <div id="TaxInputs">
