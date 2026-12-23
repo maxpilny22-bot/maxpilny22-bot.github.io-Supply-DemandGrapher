@@ -129,19 +129,21 @@ it to work properly it keeps being mean
 
 /* THIS COMMENT IS VERY VERY IMPORTANT!!!!!!-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_
     FIRST SLOT OF THE GRAPH ARRAY IS THE GRAPH NUMBER (0)
-    SECOND SLOT OF THE GRAPH ARRAY IS THE EP (1)
-    THIRD SLOT OF THE GRAPH ARRAY IS THE EQ (2)
-    FOURTH SLOT OF THE GRAPH ARRAY IS THE SUPPLY ELASTICITY (3)
-    FIFTH SLOT OF THE GRAPH ARRAY IS THE DEMAND ELASTICITY (4)
-    SIXTH SLOT OF THE GRAPH ARRAY IS THE MODIFIER MODE (5)
-    SEVENTH SLOT OF THE GRAPH ARRAY IS THE MODIFIER VALUE (like what number is input) (6)
-    OPTIONAL EIGTH SLOT IS FOR WHICH SIDE A TAX IS LEVIED (only used for tax)(7)
+    SECOND SLOT OF THE GRAPH ARRAY IS THE GRAPH NAME (1)
+    THIRD SLOT OF THE GRAPH ARRAY IS THE EP (2)
+    FOURTH SLOT OF THE GRAPH ARRAY IS THE EQ (3)
+    FIFTH SLOT OF THE GRAPH ARRAY IS THE SUPPLY ELASTICITY (4)
+    SIXTH SLOT OF THE GRAPH ARRAY IS THE DEMAND ELASTICITY (5)
+    SEVENTH SLOT OF THE GRAPH ARRAY IS THE MODIFIER MODE (6)
+    EIGHTH SLOT OF THE GRAPH ARRAY IS THE MODIFIER VALUE (like what number is input) (7)
+    OPTIONAL NINTH SLOT IS FOR WHICH SIDE A TAX IS LEVIED (only used for tax)(8)
     -_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
 */
 
 var CurrentGraphNumber = 1;
 
 var GraphNumber = 1;
+var GraphName = 'Graph 1'
 var StoreEP = 50;
 var StoreEQ = 50;
 var StoreSupplyElasticity = 1;
@@ -152,6 +154,7 @@ var StoreTaxMode = 'none';
 
 var Graph = [
     GraphNumber,
+    GraphName,
     StoreEP, 
     StoreEQ,
     StoreSupplyElasticity,
@@ -181,6 +184,8 @@ var EP2Display = document.getElementById('EP2 display');
 var EQ2Display = document.getElementById('EQ2 display');
 var PriceCeilingLine = document.getElementById('PriceCeilingLine');
 var PriceFloorLine = document.getElementById('PriceFloorLine');
+var GraphNameDisplay = document.getElementById('GraphName');
+var GraphNameInput = document.getElementById('NameInput');
 var SubmitButton = document.getElementById('SubmitBasicInputs');
 var MoveUpButton = document.getElementById('MoveUpButton');
 var MoveDownButton = document.getElementById('MoveDownButton');
@@ -719,6 +724,7 @@ function updateGraph() {
     }
     //----------------push all variables into graph array to store it
     GraphNumber = CurrentGraphNumber;
+    GraphName = GraphNameInput.value;
     StoreEP = EP;
     StoreEQ = EQ;
     StoreSupplyElasticity = SupplyElasticity;
@@ -743,6 +749,7 @@ function updateGraph() {
     
     Graph = [
         GraphNumber,
+        GraphName,
         StoreEP, 
         StoreEQ,
         StoreSupplyElasticity,
@@ -961,7 +968,7 @@ function submitButtonClicked() {
     (document.getElementById('EQ input').value > 0) &
     (document.getElementById('Supply Elasticity').value > 0) & 
     (document.getElementById('Demand Elasticity').value > 0) &
-    (checkModifierValues)){
+    (checkModifierValues) & !(GraphNameInput.value.trim() == '')) {
         
         updateGraph();
         document.getElementById('ZoomInButton').style.display = 'inline'
@@ -973,6 +980,8 @@ function submitButtonClicked() {
         document.getElementById('Modifiers').style.display = 'inline-block'
         document.getElementById('OutputsTitle').style.display = 'block'
         document.getElementById('ErrorLabel').style.display = 'none'    
+
+        GraphNameDisplay.innerHTML = document.getElementById('NameInput').value;
     } else {
         document.getElementById('ErrorLabel').style.display = 'inline'
     }
