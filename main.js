@@ -1,4 +1,9 @@
 //--------------All variables go aqui
+var DefaultEP = 100;
+var DefaultEQ = 100;
+var DefaultSupplyElasticity = 1;
+var DefaultDemandElasticity = 1;
+
 var EP;
 var EQ;
 var SupplyElasticity;
@@ -141,13 +146,14 @@ it to work properly it keeps being mean
 */
 
 var CurrentGraphNumber = 1;
+var TotalGraphNumber = 1;
 
 var GraphNumber = 1;
 var GraphName = 'Graph 1'
-var StoreEP = 50;
-var StoreEQ = 50;
-var StoreSupplyElasticity = 1;
-var StoreDemandElasticity = 1;
+var StoreEP = DefaultEP;
+var StoreEQ = DefaultEQ;
+var StoreSupplyElasticity = DefaultSupplyElasticity;
+var StoreDemandElasticity = DefaultDemandElasticity;
 var StoreModifierMode = 'none';
 var StoreModifierValue = 'none';
 var StoreTaxMode = 'none';
@@ -166,9 +172,9 @@ var Graph = [
 var GraphsArray = [Graph]
 console.log(GraphsArray);
 
-//adding a new graph to the graphsarray
-
-
+var NewGraphButton = document.getElementById('NewGraphButton');
+var TemplateButton = document.getElementById('TemplateButton');
+var GraphScrollWindow = document.getElementById('GraphScrollWindow');
 var DemandCurve = document.getElementById('DemandCurve');
 var SupplyCurve = document.getElementById('SupplyCurve');
 var EPLine = document.getElementById('EPLine');
@@ -191,6 +197,10 @@ var MoveUpButton = document.getElementById('MoveUpButton');
 var MoveDownButton = document.getElementById('MoveDownButton');
 var ZoomInButton = document.getElementById('ZoomInButton');
 var ZoomOutButton = document.getElementById('ZoomOutButton');
+var TaxInputs = document.getElementById('TaxInputs');
+var SubsidyInputs = document.getElementById('SubsidyInputs');
+var PriceCeilingInputs = document.getElementById('PriceCeilingInputs');
+var PriceFloorInputs = document.getElementById('PriceFloorInputs');
 var EPOutput = document.getElementById('EPOutput');
 var EQOutput = document.getElementById('EQOutput');
 var ConsumerSurplusOutput = document.getElementById('ConsumerSurplus');
@@ -214,7 +224,17 @@ var zoom = 1;
 var move = 0;
 
 var BigNumber = 100000
-//----------------------------------------------MAIN FUNCTIONS
+//-----------------------------CREATE FIRST GRAPH BUTTON
+var clone = TemplateButton.cloneNode(true);
+GraphScrollWindow.appendChild(clone);
+clone.style.display = 'inline-block'
+clone.id = 'Graph1Button'
+
+clone.style.backgroundColor = 'orangered'
+//add event listener to the graph button
+clone.addEventListener('click', changeGraphFunction);
+
+//----------------------------------------------MAIN FUNCTIONS 
 function updateGraph() {
     EP = Number(document.getElementById('EP input').value);
     EQ = Number(document.getElementById('EQ input').value);
@@ -759,10 +779,19 @@ function updateGraph() {
         StoreTaxMode
     ]
     //Index through GraphArrays just like roblox yooo
+    //this actually updates the grapharrays array
     for (var i = 0; i < GraphsArray.length; i++) {
         if (GraphsArray[i][0] == CurrentGraphNumber) {
             GraphsArray[i] = Graph;
         }
+    }
+    //Index through all children of Graph Scroll Window to change the name
+    //of the graph in the scroll window
+    for (var i = 0; i < GraphScrollWindow.children.length; i++) {
+        if (GraphScrollWindow.children[i].id == 'Graph' + CurrentGraphNumber + 'Button') {
+            GraphScrollWindow.children[i].innerHTML = GraphName;
+        }
+        //I cant believe this actually works js is so cool first try heheehheheje
     }
 
     console.log(GraphsArray);
@@ -1006,24 +1035,151 @@ Modifiers.addEventListener('change', (event) => {
     ModifierMode = event.target.value;
 
     if (event.target.value == 'Tax') {
-        document.getElementById('TaxInputs').style.display = 'block'
+        TaxInputs.style.display = 'block'
     } else if (event.target.value == 'Subsidy') {
-        document.getElementById('SubsidyInputs').style.display = 'block'
+       SubsidyInputs.style.display = 'block'
     } else if (event.target.value == 'Price Ceiling') {
-        document.getElementById('PriceCeilingInputs').style.display = 'block'
+        PriceCeilingInputs.style.display = 'block'
     } else if (event.target.value == 'Price Floor') {
-        document.getElementById('PriceFloorInputs').style.display = 'block'
+        PriceFloorInputs.style.display = 'block'
     }
 })
 function hideAllModifiers() {
-    document.getElementById('TaxInputs').style.display = 'none'
-    document.getElementById('SubsidyInputs').style.display = 'none'
-    document.getElementById('PriceCeilingInputs').style.display = 'none'
-    document.getElementById('PriceFloorInputs').style.display = 'none'
+    TaxInputs.style.display = 'none'
+    SubsidyInputs.style.display = 'none'
+    PriceCeilingInputs.style.display = 'none'
+    PriceFloorInputs.style.display = 'none'
 }
 //SelectTaxMode
 TaxModes.addEventListener('change', (event) => {
     TaxMode = event.target.value;
     console.log(TaxMode)
 })
+//---------------------------New Graph Button
+NewGraphButton.addEventListener('click', newGraphFunction)
+function newGraphFunction() {
+    TotalGraphNumber ++;
+    CurrentGraphNumber = TotalGraphNumber;
 
+    //Create new Graph Selection Button
+    clone = TemplateButton.cloneNode(true);
+    GraphScrollWindow.appendChild(clone);
+    clone.style.display = 'inline-block'
+    clone.innerHTML = 'Graph ' + CurrentGraphNumber;
+    clone.id = 'Graph' + TotalGraphNumber + 'Button';
+    console.log('New Graph Id: ' + clone.id);
+
+    //Visual changes
+    //REMEMBER YOU HAVE TO USE . FOR QUERY SELECTOR AGJSOIEFJASDL
+    document.querySelectorAll('.SelectGraphButton').forEach(element => {
+        element.style.backgroundColor = 'black';
+    });
+
+    clone.style.backgroundColor = 'orangered'
+
+    //Creating new graph in graphsarray
+    GraphNumber = CurrentGraphNumber;
+    GraphName = 'Graph ' + CurrentGraphNumber;
+    StoreEP = DefaultEP;
+    StoreEQ = DefaultEQ;
+    StoreSupplyElasticity = DefaultSupplyElasticity;
+    StoreDemandElasticity = DefaultDemandElasticity;
+    StoreModifierMode = 'none';
+    StoreModifierValue = 'none';
+    StoreTaxMode = 'none';
+
+    Graph = [
+        GraphNumber,
+        GraphName,
+        StoreEP, 
+        StoreEQ,
+        StoreSupplyElasticity,
+        StoreDemandElasticity,
+        StoreModifierMode,
+        StoreModifierValue,
+        StoreTaxMode
+    ]
+    GraphsArray.push(Graph);
+    console.log(GraphsArray);
+
+    //set input values to the default ones yay
+    GraphNameInput.value = 'Graph ' + CurrentGraphNumber;
+    document.getElementById('EP input').value = DefaultEP;
+    document.getElementById('EQ input').value = DefaultEQ;
+    document.getElementById('Supply Elasticity').value = DefaultSupplyElasticity;
+    document.getElementById('Demand Elasticity').value = DefaultDemandElasticity;
+
+    ModifierMode = 'None'
+    //visual changes to modifiers
+    Modifiers.value = 'None'
+    hideAllModifiers();
+    //set graph name to the right name
+    GraphNameDisplay.innerHTML = 'Graph ' + CurrentGraphNumber;
+    
+    // Adding an event listener to the new button
+    clone.addEventListener('click', changeGraphFunction);
+
+    //update graph
+    updateGraph()
+}
+//--------------Change Graph button
+
+function changeGraphFunction() {
+    //Visual changes
+    //REMEMBER YOU HAVE TO USE . FOR QUERY SELECTOR AGJSOIEFJASDL
+    document.querySelectorAll('.SelectGraphButton').forEach(element => {
+        element.style.backgroundColor = 'black';
+    });
+
+    this.style.backgroundColor = 'orangered'
+
+    var GraphChosen = this.id;
+    console.log('Chosen Graph Id: ' + GraphChosen);
+    //filter the Id for only numbers to get the graph number boom
+    //okay filtering for a number is hard so I just slice the string where the number is
+    var GraphNumberChosen = (GraphChosen.slice(5,6));
+    console.log('Chosen graph number: ' + GraphNumberChosen);
+
+    CurrentGraphNumber = GraphNumberChosen;
+
+    //Apply saved data in the array to the graph
+    //ALSO MINUS ONE BECAUSE ARRAYS START AT ZERO!!!!!!!!!!!!!!!!!!!!!!
+    GraphNameInput.value = GraphsArray[GraphNumberChosen - 1][1];
+    document.getElementById('EP input').value = GraphsArray[GraphNumberChosen - 1][2];
+    document.getElementById('EQ input').value = GraphsArray[GraphNumberChosen - 1][3];
+    document.getElementById('Supply Elasticity').value = GraphsArray[GraphNumberChosen - 1][4];
+    document.getElementById('Demand Elasticity').value = GraphsArray[GraphNumberChosen - 1][5];
+    ModifierMode = GraphsArray[GraphNumberChosen - 1][6];
+    Modifiers.value = GraphsArray[GraphNumberChosen - 1][6];
+    //Visual changes to modifiers and modifier value
+    hideAllModifiers();
+    if (ModifierMode == 'Tax') {
+        TaxInputs.style.display = 'block'
+        document.getElementById('TaxInput').value = GraphsArray[GraphNumberChosen - 1][7];
+    } else if (ModifierMode == 'Subsidy') {
+       SubsidyInputs.style.display = 'block'
+       document.getElementById('SubsidyInput').value = GraphsArray[GraphNumberChosen - 1][7];
+    } else if (ModifierMode == 'Price Ceiling') {
+        PriceCeilingInputs.style.display = 'block'
+        document.getElementById('PriceCeilingInput').value = GraphsArray[GraphNumberChosen - 1][7];
+    } else if (ModifierMode == 'Price Floor') {
+        PriceFloorInputs.style.display = 'block'
+        document.getElementById('PriceFloorInput').value = GraphsArray[GraphNumberChosen - 1][7];
+    }
+    //Tax Mode
+    if (GraphsArray[GraphNumberChosen - 1][8] == 'ProducerLevied') {
+        TaxMode = 'ProducerLevied'
+        TaxModes.value = 'ProducerLevied'
+    } else {
+        TaxMode = 'ConsumerLevied'
+        TaxModes.value = 'ConsumerLevied'
+    }
+
+    GraphNameDisplay.innerHTML = GraphsArray[GraphNumberChosen - 1][1];
+
+    //update graph
+    updateGraph();
+}
+
+// Update the graph at the beginning
+submitButtonClicked();

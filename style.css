@@ -51,6 +51,25 @@ body{
     outline: auto; 
     outline-color: white; 
     margin: auto;
+    overflow: auto;
+}
+.SelectGraphButton{
+    font-size: xx-large; background-color: black;
+    outline: auto; outline-color: white; color: white; 
+    font-family: Georgia, 'Times New Roman', Times, serif; font-weight: bold;
+    position: relative;
+    top: 25px;
+    left: 20px;
+    display: none;
+}
+#NewGraphButton{
+    font-size: xx-large; background-color: black;
+    outline: auto; outline-color: white; color: white; 
+    font-family: Georgia, 'Times New Roman', Times, serif; font-weight: bold;
+    position: relative;
+    top: 25px;
+    left: 20px;
+    margin-right: 20px;
 }
 /* --------------------------------MOVE AROUND GRAPH BUTTONS */
 #Buttons{
